@@ -1,21 +1,38 @@
 
-# -------------------------------
-# Functions
-# -------------------------------
+"""Reference implementations for urban heat index calculations."""
+
+
 def encode_time(slot):
-    return 1 if "Morning" in slot else 2 if "Afternoon" in slot else 3
+    if "Morning" in slot:
+        return 1
+    if "Afternoon" in slot:
+        return 2
+    return 3
 
 
 def classify_heat(temp):
-    return "High" if temp > 45 else "Medium" if temp > 40 else "Low"
+    if temp > 45:
+        return "High"
+    if temp > 40:
+        return "Medium"
+    return "Low"
 
 
 def calculate_vulnerability(temp, ndvi, ndbi):
-    return round((0.4*(temp/50) + 0.3*(1-ndvi) + 0.3*ndbi), 2)
+    temp_score = max(0.0, min(1.0, (temp - 30.0) / 30.0))
+    ndvi_score = max(0.0, min(1.0, (1.0 - ndvi) / 2.0))
+    ndbi_score = max(-1.0, min(1.0, ndbi))
+    ndbi_score = (ndbi_score + 1.0) / 2.0
+    score = 0.4 * temp_score + 0.3 * ndvi_score + 0.3 * ndbi_score
+    return round(max(0.0, min(1.0, score)), 2)
 
 
 def classify_risk(v):
-    return "High Risk" if v > 0.7 else "Moderate Risk" if v > 0.4 else "Low Risk"
+    if v > 0.7:
+        return "High Risk"
+    if v > 0.4:
+        return "Moderate Risk"
+    return "Low Risk"
 
 
 def get_indices(lat, lon, date):

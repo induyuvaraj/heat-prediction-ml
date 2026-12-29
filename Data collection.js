@@ -71,7 +71,7 @@ function exportNDBI(year) {
 exportNDBI(2023);
 
 
-// Study area for NBVI DATA
+// Study area for NDVI DATA
 
 var kanchipuram = ee.Geometry.Point([79.70, 12.83]).buffer(20000);
 
